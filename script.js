@@ -27,13 +27,20 @@ document.querySelectorAll("form[data-ajax]").forEach((form) => {
         body: new FormData(form),
         headers: { Accept: "application/json" },
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        // Formspree renvoie le détail de l'erreur (ex. e-mail invalide) en JSON
+        const data = await res.json().catch(() => ({}));
+        const detail = (data.errors || []).map((x) => x.message).join(" ");
+        throw new Error(detail || "envoi");
+      }
       msg.textContent = form.dataset.success || "Merci ! Votre demande a bien été envoyée. Réponse sous 24h.";
       msg.className = "form-msg ok"; form.reset();
     } catch (err) {
       msg.textContent = err.message === "non-configure"
         ? "Formulaire pas encore relié à Formspree (identifiant à renseigner)."
-        : "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.";
+        : err.message && err.message !== "envoi" && err.message !== "Failed to fetch"
+          ? "L'envoi n'a pas abouti : " + err.message
+          : "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.";
       msg.className = "form-msg err";
     }
     msg.hidden = false; btn.disabled = false;
