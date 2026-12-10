@@ -189,3 +189,13 @@ section[id]{scroll-margin-top:76px}
 .legal p,.legal li{color:var(--ink2)}
 .legal ul{padding-left:20px;display:grid;gap:8px}
 .legal a{color:var(--accent);text-decoration:underline}
+
+/* FAQ */
+.faq-wrap{max-width:820px}
+.faq{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 20px}
+.faq-item summary{cursor:pointer;list-style:none;font-weight:600;padding:18px 28px 18px 0;position:relative;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;color:var(--accent)}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{margin:0 0 18px;color:var(--mute)}
