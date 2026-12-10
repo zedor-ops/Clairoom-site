@@ -47,6 +47,20 @@ document.querySelectorAll("form[data-ajax]").forEach((form) => {
   });
 });
 
+/* ---------- Menu mobile ---------- */
+const navToggle = document.querySelector(".nav-toggle");
+if (navToggle) {
+  const header = document.querySelector(".nav");
+  const setOpen = (open) => {
+    header.classList.toggle("nav-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  };
+  navToggle.addEventListener("click", () => setOpen(!header.classList.contains("nav-open")));
+  header.querySelectorAll(".nav-links a, .nav-links button").forEach((el) => el.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && header.classList.contains("nav-open")) { setOpen(false); navToggle.focus(); } });
+}
+
 /* ---------- Popup « Espace Agence bientôt disponible » ---------- */
 document.querySelectorAll("[data-open-dialog]").forEach((btn) => {
   const dlg = document.getElementById(btn.dataset.openDialog);
